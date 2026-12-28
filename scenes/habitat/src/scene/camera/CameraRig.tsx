@@ -12,6 +12,7 @@ import {
   maxPolarAngle,
   ORBIT_LIMITS,
   overheadFadeFor,
+  presetZoom,
   zoomFov,
   type ReadonlyCameraPose,
 } from './presets'
@@ -90,7 +91,6 @@ function configure(controls: Controls, camera: Camera, mode: Mode): void {
 export function CameraRig() {
   const camera = useThree((state) => state.camera)
   const canvas = useThree((state) => state.gl.domElement)
-  const narrow = useThree((state) => state.size.width <= 760)
   const controlsRef = useRef<Controls>(null)
   const request = useViewer((state) => state.cameraRequest)
   const handledRequest = useRef(request)
@@ -149,10 +149,7 @@ export function CameraRig() {
     if (!controls) return
 
     if (camera instanceof PerspectiveCamera) {
-      const preset = useViewer.getState().camera
-      // Front sits closer to the glass than 3/4, so it needs extra room on narrow screens.
-      const fit = preset === 'front' && narrow ? 1.72 : 1.2
-      const zoom = preset === '3q' || preset === 'front' ? Math.min(1, camera.aspect / fit) : 1
+      const zoom = presetZoom(useViewer.getState().camera, camera.aspect)
       if (camera.zoom !== zoom) {
         camera.zoom = zoom
         camera.updateProjectionMatrix()

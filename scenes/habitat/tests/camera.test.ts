@@ -11,6 +11,7 @@ import {
   ORBIT_LIMITS,
   orbitPose,
   overheadFadeFor,
+  presetZoom,
   zoomFov,
   TRANSITION_MS,
   type CameraPreset,
@@ -100,6 +101,25 @@ describe('CAMERA_PRESETS', () => {
     // A small +z offset keeps "up" on screen pointing at the back glass.
     expect(position[2]).toBeGreaterThan(target[2])
     expect(position[0]).toBe(target[0])
+  })
+})
+
+describe('presetZoom', () => {
+  it('keeps both ends of the front glass in the Front view at every window shape', () => {
+    const { position, fov } = CAMERA_PRESETS.front
+    const toGlass = position[2] - TANK.outer.d / 2
+    // 390 x 844, 761 x 1000, 820 x 1180, 1024 x 768, 1100 x 800, 1440 x 900, 1920 x 1080.
+    for (const aspect of [390 / 844, 761 / 1000, 820 / 1180, 1024 / 768, 1100 / 800, 1440 / 900, 1920 / 1080]) {
+      const halfHeight = (toGlass * Math.tan((fov * Math.PI) / 360)) / presetZoom('front', aspect)
+      expect(halfHeight * aspect, `aspect ${aspect}`).toBeGreaterThan(TANK.outer.w / 2)
+    }
+  })
+
+  it('leaves the lens alone in a wide window, and in the Top and Crab’s-eye views', () => {
+    expect(presetZoom('front', 1920 / 1080)).toBe(1)
+    expect(presetZoom('3q', 1024 / 768)).toBe(1)
+    expect(presetZoom('top', 0.5)).toBe(1)
+    expect(presetZoom('crab', 0.5)).toBe(1)
   })
 })
 

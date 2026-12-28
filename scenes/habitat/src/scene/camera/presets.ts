@@ -37,6 +37,18 @@ export const CAMERA_PRESETS: Record<CameraPreset, CameraPose> = {
 
 }
 
+/** The window shape (width / height) below which the outside views widen the lens. */
+const FIT_ASPECT = {
+  '3q': 1.2,
+  // Front sits closer to the glass than 3/4, so it needs more room.
+  front: 1.72,
+} as const
+
+/** The lens zoom that keeps both ends of the tank in view: 1 in a wide window, less in a narrower one. */
+export function presetZoom(preset: CameraPreset, aspect: number): number {
+  return preset === '3q' || preset === 'front' ? Math.min(1, aspect / FIT_ASPECT[preset]) : 1
+}
+
 /**
  * Free-orbit limits. Distances are from the orbit target, in cm. `minY` is the lowest
  * the camera may go: just under the tank floor, never under the room floor or into the stand.
