@@ -1,0 +1,25 @@
+/* A one-line message above the control bar, in the same dark translucent style. */
+
+.scene-notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 122px;
+  z-index: 10;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100% - 28px);
+  margin: 0 auto;
+  padding: 9px 14px;
+
+  color: rgb(255 255 255 / 0.94);
+  font: 500 13px/1.35 ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  background: rgb(17 19 23 / 0.82);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgb(255 190 120 / 0.45);
+  border-radius: 12px;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.26);
+}

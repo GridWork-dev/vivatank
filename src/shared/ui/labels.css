@@ -1,0 +1,64 @@
+/* Name tags over the tank (off by default). Same dark glass as the control
+   bar, so they read over the bright Catalog scene and the near-black night alike. */
+
+.label-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.label-layer[hidden] {
+  display: none;
+}
+
+.label-pin,
+.label-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.label-pin[hidden],
+.label-name[hidden] {
+  display: none;
+}
+
+/* The point the tag is tied to. */
+.label-dot {
+  position: absolute;
+  left: -2.5px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.95);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.45);
+}
+
+/* The line from the point up to the name. Its height is set per frame. */
+.label-stem {
+  position: absolute;
+  left: -0.5px;
+  bottom: 2px;
+  width: 1px;
+  background: rgb(255 255 255 / 0.7);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25);
+}
+
+.label-name {
+  padding: 4px 8px 4.5px;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.94);
+  font: 500 11.5px/1.15 ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  /* Nearly opaque: another tag's stem may pass underneath. */
+  background: rgb(17 19 23 / 0.94);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+}

@@ -1,0 +1,283 @@
+/* The control bar: minimal, translucent and dark, along the bottom edge.
+   It has to read over the bright Catalog scene and the near-black night scene alike,
+   so the panel is dark enough on its own and only borrows a blur of what is behind it. */
+
+.control-bar {
+  --cb-text: rgb(255 255 255 / 0.94);
+  --cb-text-soft: rgb(255 255 255 / 0.76);
+  --cb-text-muted: rgb(255 255 255 / 0.62);
+  --cb-fill: rgb(255 255 255 / 0.07);
+  --cb-fill-hover: rgb(255 255 255 / 0.12);
+  --cb-fill-active: rgb(255 255 255 / 0.2);
+  --cb-control: 30px;
+  --cb-thumb: 16px;
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(1000px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  color: var(--cb-text);
+  color-scheme: dark;
+  font: 500 13px/1 ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+
+  background: rgb(17 19 23 / 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.05) inset,
+    0 10px 32px rgb(0 0 0 / 0.26);
+}
+
+.cb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: var(--cb-control);
+}
+
+.cb-spacer {
+  flex: 1 1 0;
+}
+
+.cb-label {
+  color: var(--cb-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cb-row-label {
+  width: 34px;
+}
+
+/* Every interactive part shares one focus ring. */
+.control-bar :is(button, select, input[type='checkbox']):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* --- Segmented buttons: views, time jumps, speed --- */
+
+.cb-segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--cb-fill);
+}
+
+.cb-segment {
+  height: calc(var(--cb-control) - 4px);
+  padding: 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--cb-text-soft);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.cb-segment:hover {
+  background: var(--cb-fill-hover);
+  color: var(--cb-text);
+}
+
+.cb-segment:is([aria-pressed='true'], [aria-expanded='true']) {
+  background: var(--cb-fill-active);
+  color: #fff;
+}
+
+/* --- Fish and Labels --- */
+
+.cb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--cb-control);
+  color: var(--cb-text-soft);
+  cursor: pointer;
+}
+
+.cb-check:hover {
+  color: var(--cb-text);
+}
+
+.cb-check input {
+  appearance: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1.5px solid rgb(255 255 255 / 0.5);
+  border-radius: 5px;
+  background: transparent center / 12px 12px no-repeat;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.cb-check input:checked {
+  border-color: transparent;
+  background-color: rgb(255 255 255 / 0.92);
+  background-image: url("../../check.svg");
+}
+
+/* --- Quality --- */
+
+.cb-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.cb-select {
+  appearance: none;
+  height: var(--cb-control);
+  padding: 0 28px 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--cb-fill)
+    url("../../chevron.svg")
+    right 9px center / 12px 12px no-repeat;
+  color: var(--cb-text);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.cb-select:hover {
+  background-color: var(--cb-fill-hover);
+}
+
+/* --- Time row --- */
+
+.cb-play {
+  display: grid;
+  place-items: center;
+  width: var(--cb-control);
+  height: var(--cb-control);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cb-fill-active);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.cb-play:hover {
+  background: rgb(255 255 255 / 0.28);
+}
+
+.cb-play svg {
+  fill: currentColor;
+}
+
+.cb-clock {
+  width: 5ch;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cb-slider {
+  appearance: none;
+  flex: 1 1 160px;
+  min-width: 120px;
+  height: var(--cb-control);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* The gradient is inset by half a thumb at each end, so a colour sits exactly under
+   the thumb's centre at that time of day. Both ends of the day are night. */
+.cb-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    var(--cb-day) center / calc(100% - var(--cb-thumb)) 100% no-repeat,
+    rgb(34 50 96);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.cb-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--cb-thumb);
+  height: var(--cb-thumb);
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 2px 6px rgb(0 0 0 / 0.45);
+  transition: box-shadow 120ms ease;
+}
+
+.cb-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background:
+    var(--cb-day) center / calc(100% - var(--cb-thumb)) 100% no-repeat,
+    rgb(34 50 96);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.cb-slider::-moz-range-thumb {
+  width: var(--cb-thumb);
+  height: var(--cb-thumb);
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+.cb-slider:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.cb-slider:hover::-webkit-slider-thumb,
+.cb-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 0 0 5px rgb(255 255 255 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+.cb-slider:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.3),
+    0 0 0 5px rgb(255 255 255 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control-bar * {
+    transition: none !important;
+  }
+}

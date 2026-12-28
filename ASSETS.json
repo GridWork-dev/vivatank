@@ -1,0 +1,170 @@
+[
+  {
+    "path": "docs/crab-at-dusk.png",
+    "sha256": "0969cf86acaa4080f1d782b80daabe7c7b093892abdd44553747e67ffc4a2b4c",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "docs/hermit-crab-habitat.png",
+    "sha256": "b0f919352a63cca6f3f77891a8a00cebf4856179b250e96971587c27b4b32d24",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "docs/planted-tank.png",
+    "sha256": "ce447da21bbf7f951258565af9006d19a6b2b399e606feeda53630ce03c86528",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "docs/underwater.png",
+    "sha256": "180c65ade19982c2349966608cdc56de92b755142957b679e126eeb60890c8ef",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/crabitat.glb",
+    "sha256": "deffeeedf6c9f5dee7334b2a48a103fd45ec4e50a5571e16a2b71d3fd9ee4d2f",
+    "source": "assets-src/blender/crabitat.py",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/driftwood.glb",
+    "sha256": "29e5fab0591b88a02b4d6fc47111e12a41cc8d8929b1d1a4919891bb10d6c319",
+    "source": "assets-src/blender/driftwood.py",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/fauna.glb",
+    "sha256": "dd278693a34843846650ae87ab7f7b743f8d8e9db447f3faf551dd58254c8f4b",
+    "source": "assets-src/blender/fauna.py",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/stones.glb",
+    "sha256": "909c6c1ede966fdf748103478cff6330da21d2f5c50700e2598b51cb6a5b2bc0",
+    "source": "assets-src/blender/stones.py",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/studio-light.png",
+    "sha256": "2982bb7b4d16c12e1d7cf7d554bc8fa68c42f40b4271f05d81164436466380c5",
+    "source": "https://polyhaven.com/a/studio_kontrast_04",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/dense_sand/dense_sand_arm_1k.jpg",
+    "sha256": "bc7e7cbc816b5f41b6c9149ba18f0a42fabd754f39d12fdb896905bea81d666b",
+    "source": "https://polyhaven.com/a/dense_sand",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/dense_sand/dense_sand_diff_1k.jpg",
+    "sha256": "203d351f059b4ab92db976255f73f8300946299988533572b39cd6d971e2d3d9",
+    "source": "https://polyhaven.com/a/dense_sand",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/dense_sand/dense_sand_nor_gl_1k.jpg",
+    "sha256": "5662ef767a23d7fe7983cfda9971e75c155aaf9df9c87e73dc9f99f40ed9e6ae",
+    "source": "https://polyhaven.com/a/dense_sand",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/gravel_stones/gravel_stones_arm_1k.jpg",
+    "sha256": "4d5edc340e41e18201dfbe7c4991d87cfc18103e7566fe172850de79d5c2e8cd",
+    "source": "https://polyhaven.com/a/gravel_stones",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/gravel_stones/gravel_stones_diff_1k.jpg",
+    "sha256": "71f28540128348a45a0e0ad6fb027b2b088ede2e3cda38d2627763dc8efa0783",
+    "source": "https://polyhaven.com/a/gravel_stones",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/gravel_stones/gravel_stones_nor_gl_1k.jpg",
+    "sha256": "b876dd402e86ff77f2d780721c5d88e8400efe1adf285a6615859a1383a72e0f",
+    "source": "https://polyhaven.com/a/gravel_stones",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/rock_01/rock_01_arm_1k.jpg",
+    "sha256": "db0274aad506bd83e9e8f968b4e8c01181c181930d252d32fc0006a359edc600",
+    "source": "https://polyhaven.com/a/rock_01",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/rock_01/rock_01_diff_1k.jpg",
+    "sha256": "03065ac4afbc8f242d8f9cba4c9223716307c76390056ff0073e0a390ae97bba",
+    "source": "https://polyhaven.com/a/rock_01",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/assets/textures/rock_01/rock_01_nor_gl_1k.jpg",
+    "sha256": "d544a67643fc578526e4f724722633c1202a644a473cb74048c51e65dd6cc081",
+    "source": "https://polyhaven.com/a/rock_01",
+    "license": "CC0-1.0",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "public/vivatank.svg",
+    "source": "original",
+    "license": "MIT",
+    "sha256": "5aa0beda77f44ff45b00bd334884141998a8385e662fc16781083151612a0071",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "src/check.svg",
+    "sha256": "d9be61a154aa623c526b4bae794e96fa3bd3aae7fb863a94d046edf6cb84e4ff",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  },
+  {
+    "path": "src/chevron.svg",
+    "sha256": "02a946ab479b8c9068567712a72718a8d92cd76e18c818e4979cbb08ff879099",
+    "source": "original",
+    "license": "MIT",
+    "reviewedBy": "Claude review agent",
+    "reviewedOn": "2026-12-28"
+  }
+]

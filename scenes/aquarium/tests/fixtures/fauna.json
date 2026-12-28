@@ -1,0 +1,22 @@
+{
+  "amano": {
+    "headDir": "+x",
+    "lengthCm": 4.75
+  },
+  "black_emperor": {
+    "headDir": "+x",
+    "lengthCm": 5
+  },
+  "black_neon": {
+    "headDir": "+x",
+    "lengthCm": 4
+  },
+  "kuhli": {
+    "headDir": "+x",
+    "lengthCm": 9
+  },
+  "midnight_medaka": {
+    "headDir": "+x",
+    "lengthCm": 3.75
+  }
+}
