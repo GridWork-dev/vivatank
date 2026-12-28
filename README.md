@@ -2,7 +2,7 @@
 
 An interactive 3D viewer for a planted aquarium and a land hermit crab habitat. Both scenes are built to the scale of a 90 cm rimless tank. Explore them if you like aquariums, procedural modeling, or real-time graphics.
 
-**Status: Experiment.**
+**Status:** Experiment. Both scenes work. The layouts are fixed, so you can look around but not build.
 
 **[Try it in your browser](https://gridwork-dev.github.io/vivatank/)**
 
@@ -12,9 +12,11 @@ An interactive 3D viewer for a planted aquarium and a land hermit crab habitat. 
 
 ## Quick start
 
-Install [Bun](https://bun.sh/) 1.5 and [Node.js](https://nodejs.org/) 22.12 or newer. From this folder run:
+Install [Bun](https://bun.sh/) 1.5 and [Node.js](https://nodejs.org/) 22.12 or newer. Then run:
 
 ```sh
+git clone https://github.com/GridWork-dev/vivatank.git
+cd vivatank
 bun install --frozen-lockfile
 bun run dev
 ```
@@ -38,7 +40,7 @@ The layouts are fixed. The clock drives light and illustrative climate values. I
 
 The two scenes share the viewer shell, graphics setup, control styles and local assets. Each scene has its own camera presets, lighting and simulation. React handles the controls. Three.js and React Three Fiber render the scenes, with shaders for water, glass, lighting and reflections. Blender scripts generate the rock, driftwood, animal and shelter models. The plants and several habitat details are generated in the viewer. [See the asset sources and rebuild notes.](ASSETS.md)
 
-AI agents wrote most of the code.
+AI agents wrote most of the code, under my direction.
 
 Built between November and December 2026. This repository starts from a clean snapshot.
 

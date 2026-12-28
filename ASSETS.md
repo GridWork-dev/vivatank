@@ -1,6 +1,6 @@
 # Asset sources
 
-[ASSETS.json](ASSETS.json) lists every checked-in image and model by file and digest. Visual review records can be added there after independent review.
+[ASSETS.json](ASSETS.json) lists every checked-in image and model by file and digest, and which review agent looked at it and when.
 
 ## Lighting and textures
 
