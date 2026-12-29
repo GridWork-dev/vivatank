@@ -60,4 +60,11 @@ describe('parseHashState', () => {
     expect(parseHashState('#dpr=4')).toEqual({})
     expect(parseHashState('#dpr=retina')).toEqual({})
   })
+
+  it('parses recognised Info tabs and drops unknown ones', () => {
+    expect(parseHashState('#info=Live')).toEqual({ info: 'Live' })
+    expect(parseHashState('#info=Setup')).toEqual({ info: 'Setup' })
+    expect(parseHashState('#info=Crabs')).toEqual({ info: 'Crabs' })
+    expect(parseHashState('#info=unknown')).toEqual({})
+  })
 })

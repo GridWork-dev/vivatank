@@ -129,6 +129,13 @@ describe('viewerStateFromHash', () => {
     expect(viewerStateFromHash(parseHashState('#paused=1'))).toEqual({ playing: false })
   })
 
+  it('opens the Info panel on the requested tab when the hash asks', () => {
+    expect(viewerStateFromHash(parseHashState('#info=Setup'))).toEqual({
+      showInfo: true,
+      infoTab: 'Setup',
+    })
+  })
+
   it('leaves out what the hash does not set, so the defaults stand', () => {
     expect(viewerStateFromHash(parseHashState(''))).toEqual({})
     useViewer.setState(viewerStateFromHash(parseHashState('#t=18.5')))
