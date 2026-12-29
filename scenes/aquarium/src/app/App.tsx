@@ -26,7 +26,7 @@ import { Substrate } from '../scene/substrate/Substrate'
 import { Water } from '../scene/water/Water'
 import { useViewer } from '../state/viewer'
 import { ControlBar } from '../ui/ControlBar'
-import { SceneNotice } from '../../../../src/shared/ui/SceneNotice'
+import { SceneNotice, sceneNoticeState } from '../../../../src/shared/ui/SceneNotice'
 import { Loaded, PartBoundary, problemLine, useSceneProblems } from './sceneReady'
 import { WebGpuFallback } from '../../../../src/shared/app/WebGpuFallback'
 
@@ -90,7 +90,8 @@ export function App() {
   const [opening] = useState(() => CAMERA_PRESETS[useViewer.getState().camera])
   const [pixelRatio] = useState(() => useViewer.getState().pixelRatio)
   const ready = useSceneProblems((state) => state.ready)
-  const notice = useSceneProblems((state) => problemLine(state.failed))
+  const problem = useSceneProblems((state) => problemLine(state.failed))
+  const notice = sceneNoticeState(ready, problem)
   const [failed, setFailed] = useState(false)
 
   const gl = useCallback(
@@ -130,7 +131,7 @@ export function App() {
           <PostFX />
         </Canvas>
       </div>
-      <SceneNotice text={notice} />
+      <SceneNotice text={notice?.text ?? null} tone={notice?.tone} />
       <ControlBar />
     </div>
   )
