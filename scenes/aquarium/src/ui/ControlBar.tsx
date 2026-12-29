@@ -251,7 +251,7 @@ function SpeedSwitch() {
 /** The viewer's controls: a translucent dark bar along the bottom edge. */
 export function ControlBar() {
   return (
-    <footer className="control-bar" aria-label="Viewer controls">
+    <section className="control-bar" aria-label="Viewer controls">
       <div className="cb-row">
         <span className="cb-label cb-row-label">View</span>
         <Views />
@@ -265,6 +265,6 @@ export function ControlBar() {
         <TimeScrubber />
         <SpeedSwitch />
       </div>
-    </footer>
+    </section>
   )
 }

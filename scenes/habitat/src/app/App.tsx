@@ -23,7 +23,7 @@ import { Labels } from '../scene/labels/Labels'
 import { Substrate } from '../scene/substrate/Substrate'
 import { useViewer } from '../state/viewer'
 import { ControlBar } from '../ui/ControlBar'
-import { SceneNotice } from '../../../../src/shared/ui/SceneNotice'
+import { SceneNotice, sceneNoticeState } from '../../../../src/shared/ui/SceneNotice'
 import { Loaded, PartBoundary, problemLine, useSceneProblems } from './sceneReady'
 import { WebGpuFallback } from '../../../../src/shared/app/WebGpuFallback'
 
@@ -75,7 +75,8 @@ export function App() {
   const [opening] = useState(() => CAMERA_PRESETS[useViewer.getState().camera])
   const [pixelRatio] = useState(() => useViewer.getState().pixelRatio)
   const ready = useSceneProblems((state) => state.ready)
-  const notice = useSceneProblems((state) => problemLine(state.failed))
+  const problem = useSceneProblems((state) => problemLine(state.failed))
+  const notice = sceneNoticeState(ready, problem)
   const [failed, setFailed] = useState(false)
 
   const gl = useCallback(
@@ -95,7 +96,12 @@ export function App() {
 
   return (
     <div className="viewer-layout" aria-busy={!ready}>
-      <div className="viewer-scene">
+      <div className="viewer-scene" role="region" aria-label="Hermit crab habitat 3D view">
+        <p className="visually-hidden">
+          Interactive 3D land hermit crab habitat in a 90 cm rimless tank with four purple pincher
+          crabs, deep sand and coco substrate, river stones, cork hides, fresh- and saltwater pools
+          and simulated climate displays.
+        </p>
         <Canvas
           gl={gl}
           dpr={pixelRatio ?? DPR_RANGE}
@@ -113,7 +119,7 @@ export function App() {
         </Canvas>
       </div>
       {showInfo && <InfoPanel />}
-      <SceneNotice text={notice} />
+      <SceneNotice text={notice?.text ?? null} tone={notice?.tone} />
       <ControlBar />
     </div>
   )

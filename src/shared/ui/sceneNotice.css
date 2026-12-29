@@ -24,6 +24,10 @@
   box-shadow: 0 10px 32px rgb(0 0 0 / 0.26);
 }
 
+.scene-notice--info {
+  border-color: rgb(255 255 255 / 0.14);
+}
+
 @media (max-width: 760px) {
   .scene-notice {
     position: relative;
