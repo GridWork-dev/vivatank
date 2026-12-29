@@ -95,7 +95,12 @@ export function App() {
 
   return (
     <div className="viewer-layout" aria-busy={!ready}>
-      <div className="viewer-scene">
+      <div className="viewer-scene" role="region" aria-label="Hermit crab habitat 3D view">
+        <p className="visually-hidden">
+          Interactive 3D land hermit crab habitat in a 90 cm rimless tank with four purple pincher
+          crabs, deep sand and coco substrate, river stones, cork hides, fresh- and saltwater pools
+          and simulated climate displays.
+        </p>
         <Canvas
           gl={gl}
           dpr={pixelRatio ?? DPR_RANGE}

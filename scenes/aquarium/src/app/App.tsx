@@ -108,7 +108,12 @@ export function App() {
 
   return (
     <div className="viewer-layout" aria-busy={!ready}>
-      <div className="viewer-scene">
+      <div className="viewer-scene" role="region" aria-label="Planted aquarium 3D view">
+        <p className="visually-hidden">
+          Interactive 3D planted aquarium in a 90 cm rimless tank with black neon tetras, black
+          emperor tetras, midnight medaka, kuhli loaches, Amano shrimp, river stones, driftwood and
+          seven kinds of aquatic plants.
+        </p>
         <Canvas
           gl={gl}
           dpr={pixelRatio ?? DPR_RANGE}
