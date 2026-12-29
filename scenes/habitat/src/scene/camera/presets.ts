@@ -112,6 +112,11 @@ export function zoomFov(fov: number, wheelDeltaY: number): number {
   return Math.min(CRAB_LOOK.maxFov, Math.max(CRAB_LOOK.minFov, zoomed))
 }
 
+/** Drag speed in Crab’s-eye view: moves the scene with the pointer at a steady rate across zooms. */
+export function lookRotateSpeed(fov: number): number {
+  return -fov / 360
+}
+
 /** The view starts to lose the light bar at this downward tilt, and has lost it by the next. */
 const OVERHEAD = { from: 0.8, to: 0.94 } as const
 

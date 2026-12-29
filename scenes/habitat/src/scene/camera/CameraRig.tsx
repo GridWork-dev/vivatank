@@ -9,6 +9,7 @@ import {
   CameraTransition,
   CRAB_LOOK,
   crabPivot,
+  lookRotateSpeed,
   maxPolarAngle,
   ORBIT_LIMITS,
   overheadFadeFor,
@@ -165,7 +166,10 @@ export function CameraRig() {
       }
     }
 
-    if (mode.current === 'orbit') {
+    if (mode.current === 'crab') {
+      // A drag moves the scene with the pointer, at the same rate whatever the zoom.
+      if (camera instanceof PerspectiveCamera) controls.rotateSpeed = lookRotateSpeed(camera.fov)
+    } else if (mode.current === 'orbit') {
       // OrbitControls has no floor limit of its own: cap the polar angle so the camera
       // stays at or above ORBIT_LIMITS.minY at its current distance.
       controls.maxPolarAngle = maxPolarAngle(

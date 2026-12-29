@@ -6,9 +6,10 @@ import {
   CameraTransition,
   CRAB_LOOK,
   crabPivot,
+  lookRotateSpeed,
   maxPolarAngle,
-  ORBIT_CENTRE,
   ORBIT_LIMITS,
+  ORBIT_CENTRE,
   orbitPose,
   overheadFadeFor,
   presetZoom,
@@ -323,6 +324,14 @@ describe('the Crab’s-eye view', () => {
     expect(zoomFov(55, 1e6)).toBe(CRAB_LOOK.maxFov)
     expect(CRAB_LOOK.minFov).toBeLessThan(pose.fov)
     expect(CRAB_LOOK.maxFov).toBeGreaterThan(pose.fov)
+  })
+
+  it('scales look-around drag speed with zoom and drags the scene with the pointer', () => {
+    expect(lookRotateSpeed(pose.fov)).toBeCloseTo(-pose.fov / 360)
+    expect(lookRotateSpeed(pose.fov)).toBeLessThan(0)
+    expect(Math.abs(lookRotateSpeed(CRAB_LOOK.minFov))).toBeLessThan(
+      Math.abs(lookRotateSpeed(CRAB_LOOK.maxFov)),
+    )
   })
 })
 
