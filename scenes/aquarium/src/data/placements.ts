@@ -2,7 +2,7 @@
 //
 // The right bank is high: the three tall stones stand on the back-right mound and the
 // stones step down toward the front-right. The left bank is low. The front-centre stays
-// open. 35 lb of stone can't fill all 17 stone cells of the layout map, so the cells
+// open. The 11 main stones (5.97 L with the 25 pebbles) can't fill all 17 stone cells of the layout map, so the cells
 // left over are soil, with pebbles or plants at their edges.
 //
 // A placement says where a piece meets the ground and how it is turned. Its exact

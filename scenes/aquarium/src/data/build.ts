@@ -17,7 +17,7 @@ export const LIGHT = { length: 90, heightAboveRim: 12 } as const
 /** The lid panels stop this far short of the back glass. */
 export const LID = { backGap: 2.5 } as const
 
-/** 35 lb of River stone at about 2.65 g/cm³. */
+/** Target volume of the River stone pack in litres (~15.9 kg at 2.65 g/cm³; aquarium places ~5.97 L). */
 export const STONE_BUDGET_L = 6.0
 
 /** Highest allowed stone top, measured from the tank floor: 4 cm under the water. */
